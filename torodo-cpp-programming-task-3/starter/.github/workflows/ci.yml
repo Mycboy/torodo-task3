@@ -1,0 +1,48 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  release-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (Release)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j 4
+
+      - name: Run all tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Plan both recorded runs (the reviewer reads these lines)
+        run: |
+          ./build/ejectplan data/runs/L2_2026-11-24.det data/config/line2.cfg output
+          ./build/ejectplan data/runs/L3_2026-11-25.det data/config/line3.cfg output
+          sha256sum output/*_commands.csv
+
+      - name: Stress test (2,000,000 records, must finish within 10 seconds)
+        run: |
+          ./build/make_stress_log build/stress.det 2000000 7
+          timeout 10 ./build/ejectplan build/stress.det data/config/line2.cfg build/stress-out
+
+      - name: Fingerprints of the provided test files
+        run: sha256sum tests/tinytest.hpp tests/test_detlog.cpp tests/test_planner.cpp tests/test_golden.cpp tests/test_runs.cpp
+
+  checked-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (Debug, sanitizers, libstdc++ debug mode)
+        run: cmake -S . -B build-checked -DCMAKE_BUILD_TYPE=Debug -DEJECTPLAN_CHECKED=ON
+
+      - name: Build
+        run: cmake --build build-checked -j 4
+
+      - name: Run all tests
+        run: ctest --test-dir build-checked --output-on-failure

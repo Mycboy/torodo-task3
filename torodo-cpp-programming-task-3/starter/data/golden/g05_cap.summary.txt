@@ -1,0 +1,1 @@
+machine=GOLDEN-01 records=8 partial=0 bad=0 low_conf=0 outside=0 used=8 requests=16 merged=12 pulses=4 capped=2 shed=0 kept=4 first_on_us=1017800 last_off_us=1050400
