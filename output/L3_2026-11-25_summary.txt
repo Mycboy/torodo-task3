@@ -1,0 +1,1 @@
+machine=TS64-0123 records=27780 partial=1 bad=37 low_conf=3902 outside=1153 used=22688 requests=46796 merged=3575 pulses=43221 capped=19 shed=5890 kept=37331 first_on_us=4277736417 last_off_us=4321738471

@@ -1,0 +1,1 @@
+machine=TS64-0117 records=24006 partial=0 bad=20 low_conf=3367 outside=0 used=20619 requests=42459 merged=3321 pulses=39138 capped=17 shed=2385 kept=36753 first_on_us=1234588377 last_off_us=1272589995
